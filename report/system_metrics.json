@@ -1,0 +1,180 @@
+{
+  "benchmarks": [
+    {
+      "scenario": "1_Partition_Baseline",
+      "topic": "etl-events-1p",
+      "producer": {
+        "topic": "etl-events-1p",
+        "num_partitions": 1,
+        "total_sent": 3000,
+        "elapsed_sec": 1.063,
+        "throughput_eps": 2821.71,
+        "partition_counts": {
+          "0": 3000
+        },
+        "site_counts": {
+          "Site_DN": 998,
+          "Site_HCM": 1003,
+          "Site_HN": 999
+        },
+        "fault_counts": {
+          "normal": 2472,
+          "delayed_update": 111,
+          "duplicate": 94,
+          "multi_source_conflict": 91,
+          "schema_mismatch": 131,
+          "missing": 101
+        }
+      },
+      "consumer": {
+        "topic": "etl-events-1p",
+        "parallel_consumers": 1,
+        "total_processed": 3000,
+        "total_anomalies": 538,
+        "online_f1": 0.955,
+        "conflict_recall": 0.9231,
+        "elapsed_sec": 5.469,
+        "throughput_eps": 603.2,
+        "latency_p50_ms": 1691.31,
+        "latency_p95_ms": 2410.4,
+        "latency_p99_ms": 2464.02
+      }
+    },
+    {
+      "scenario": "3_Partitions_Distributed",
+      "topic": "etl-events",
+      "producer": {
+        "topic": "etl-events",
+        "num_partitions": 3,
+        "total_sent": 3000,
+        "elapsed_sec": 1.155,
+        "throughput_eps": 2597.24,
+        "partition_counts": {
+          "0": 967,
+          "1": 1081,
+          "2": 952
+        },
+        "site_counts": {
+          "Site_DN": 999,
+          "Site_HCM": 1002,
+          "Site_HN": 999
+        },
+        "fault_counts": {
+          "normal": 2462,
+          "schema_mismatch": 124,
+          "duplicate": 102,
+          "delayed_update": 105,
+          "missing": 99,
+          "multi_source_conflict": 108
+        }
+      },
+      "consumer": {
+        "topic": "etl-events",
+        "parallel_consumers": 3,
+        "total_processed": 3000,
+        "total_anomalies": 574,
+        "online_f1": 0.9532,
+        "conflict_recall": 0.9444,
+        "elapsed_sec": 4.204,
+        "throughput_eps": 808.64,
+        "latency_p50_ms": 830.34,
+        "latency_p95_ms": 941.69,
+        "latency_p99_ms": 1361.72
+      }
+    },
+    {
+      "scenario": "Spike_Anomaly_40pct",
+      "topic": "etl-events",
+      "producer": {
+        "topic": "etl-events",
+        "num_partitions": 3,
+        "total_sent": 3000,
+        "elapsed_sec": 1.246,
+        "throughput_eps": 2408.62,
+        "partition_counts": {
+          "0": 975,
+          "1": 1075,
+          "2": 950
+        },
+        "site_counts": {
+          "Site_DN": 1002,
+          "Site_HCM": 990,
+          "Site_HN": 1008
+        },
+        "fault_counts": {
+          "normal": 1803,
+          "multi_source_conflict": 243,
+          "schema_mismatch": 220,
+          "duplicate": 245,
+          "missing": 244,
+          "delayed_update": 245
+        }
+      },
+      "consumer": {
+        "topic": "etl-events",
+        "parallel_consumers": 3,
+        "total_processed": 2918,
+        "total_anomalies": 1136,
+        "online_f1": 0.9782,
+        "conflict_recall": 0.8866,
+        "elapsed_sec": 4.125,
+        "throughput_eps": 807.52,
+        "latency_p50_ms": 805.85,
+        "latency_p95_ms": 1609.2,
+        "latency_p99_ms": 1956.55
+      }
+    }
+  ],
+  "citus_cluster": {
+    "active_workers": [
+      {
+        "node_name": "citus_worker_1",
+        "node_port": 5432
+      },
+      {
+        "node_name": "citus_worker_2",
+        "node_port": 5432
+      }
+    ],
+    "etl_events_shards_per_worker": {
+      "citus_worker_1": 8,
+      "citus_worker_2": 8
+    },
+    "total_events_stored": 13424,
+    "total_alerts_stored": 3229
+  },
+  "citus_queries": [
+    {
+      "query_name": "Colocated_Join_Events_Alerts",
+      "iterations": 10,
+      "rows_returned": 100,
+      "avg_ms": 17.155,
+      "p95_ms": 38.294,
+      "citus_plan_info": "Task Count: 16"
+    },
+    {
+      "query_name": "Distributed_Aggregation_By_Site_Fault",
+      "iterations": 10,
+      "rows_returned": 18,
+      "avg_ms": 7.537,
+      "p95_ms": 8.072,
+      "citus_plan_info": "Task Count: 16"
+    },
+    {
+      "query_name": "Reference_Table_Window_Metrics",
+      "iterations": 10,
+      "rows_returned": 20,
+      "avg_ms": 1.659,
+      "p95_ms": 1.931,
+      "citus_plan_info": "Task Count: 1"
+    }
+  ],
+  "fault_tolerance": {
+    "stopped_node": "citus_worker_2",
+    "workers_before": 2,
+    "workers_during_outage": 2,
+    "reference_table_query_ok": true,
+    "distributed_table_query_status": "failed_without_replication (ConnectionFailure)",
+    "recovery_sec": 1.63
+  }
+}

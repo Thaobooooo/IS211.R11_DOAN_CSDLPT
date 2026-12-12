@@ -1,0 +1,8 @@
+config_name,window_size_sec,slide_sec,use_gnn,use_tcn,threshold,precision,recall,f1_score,roc_auc,avg_inference_ms,num_test_events
+IsolationForest_Baseline,10,2,False,False,-0.054,0.7419,1.0,0.8518,0.9785,28.443,2400
+MLP_TCN_NoGNN,10,2,False,True,0.675,0.9848,0.9956,0.9902,0.9994,1.923,2400
+GNN_Only_NoTCN,10,2,True,False,0.825,0.9825,0.9803,0.9814,0.9998,0.766,2400
+Static_TGBEM,60,60,True,True,0.25,0.9803,0.9781,0.9792,0.9955,2.824,2400
+Online_TGBEM_5s,5,2,True,True,0.35,0.9907,0.9365,0.9629,0.9709,2.715,2400
+Online_TGBEM_10s,10,2,True,True,0.825,0.9848,0.9912,0.988,0.9996,2.949,2400
+Online_TGBEM_30s,30,5,True,True,0.65,0.9805,0.9912,0.9859,0.9989,2.829,2400

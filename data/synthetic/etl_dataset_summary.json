@@ -1,0 +1,19 @@
+{
+  "num_events": 12000,
+  "anomaly_rate_target": 0.18,
+  "anomaly_rate_actual": 0.182,
+  "fault_counts": {
+    "normal": 9816,
+    "schema_mismatch": 433,
+    "multi_source_conflict": 429,
+    "duplicate": 477,
+    "delayed_update": 394,
+    "missing": 451
+  },
+  "site_counts": {
+    "Site_HN": 3995,
+    "Site_HCM": 3978,
+    "Site_DN": 4027
+  },
+  "output_path": "D:\\DOAN_CSDLPT\\data\\synthetic\\etl_dataset.jsonl"
+}
